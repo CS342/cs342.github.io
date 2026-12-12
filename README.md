@@ -106,7 +106,8 @@ shown as "details forthcoming", and an open route switches to closed by itself o
 passed. Use the form's **published respondent link**, never the editing link or the response sheet.
 
 The student route is open with a Google Form. Admission codes are offered on a rolling basis, and
-applications are due December 10, 2026 at 11:59 pm Pacific (`closesAt`). Its `headline` replaces
+applications are due December 20, 2026 at 11:59 pm Pacific (`closesAt`; extended from December 10 on
+2026-12-12). Its `headline` replaces
 "Applications are open" at the top of the panel. The button is the link to the form; a `process`
 sentence can also link to it with `{form}`.
 
