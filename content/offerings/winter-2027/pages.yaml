@@ -136,7 +136,7 @@ industry:
         - p: "The industry route is for companies, large or small, with a digital health idea that a student team could turn into a first prototype."
     - id: purpose
       label: "Purpose"
-      title: "Purpose of the partnership"
+      title: "Purpose of the collaboration"
       body:
         - list:
             - "**Student engagement.** Work closely with a student team for a quarter."
