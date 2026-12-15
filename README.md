@@ -209,6 +209,9 @@ so those no longer carry status markers or "not yet published" notices.
 On 2026-11-18 the course team set the classroom, CCSR 4205 (`offering.yaml` → `room`). The room
 name links to the building on the Stanford campus map on Home and on every session page.
 
+On 2026-12-14 the course team moved the classroom to STLC 115. The room name now links to the room's
+Stanford 25Live details page.
+
 Before opening any application: publish the form, test a submission and its confirmation message with
 test data, confirm who owns the responses, then set the route to `open`.
 
