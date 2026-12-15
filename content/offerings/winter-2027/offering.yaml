@@ -29,11 +29,11 @@ meeting:
   start: "15:30"
   end: "18:20"
 
-# Classroom. Wherever the room is shown, its name links to mapUrl (a map of the
-# building). Leave name empty to show "to be announced".
+# Classroom. Wherever the room is shown, its name links to mapUrl (the room's
+# details page). Leave name empty to show "to be announced".
 room:
-  name: "CCSR 4205"
-  mapUrl: "https://campus-map.stanford.edu/?id=07-590"   # Center for Clinical Sciences Research
+  name: "STLC 115"
+  mapUrl: "https://25live.collegenet.com/pro/stanford#!/home/location/1853/details"   # Stanford 25Live room details
   status: confirmed
 
 units:
