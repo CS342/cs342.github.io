@@ -5,12 +5,12 @@ import { url } from '../lib/paths';
 const path = Astro.url.pathname;
 const items = [
   { label: 'About', href: `${url('/')}#about` },
-  { label: 'Syllabus', href: url('/syllabus/'), section: url('/syllabus/') },
-  { label: 'Sessions', href: url('/sessions/'), section: url('/sessions/') },
-  { label: 'Faculty', href: url('/faculty/'), section: url('/faculty/') },
-  { label: 'Past Projects', href: url('/projects/'), section: url('/projects/') },
-  { label: 'Apply', href: url('/apply/'), section: url('/apply/'), class: 'nav__cta' },
-  { label: 'Propose a Project', href: url('/sponsors/'), section: url('/sponsors/'), class: 'nav__alt' },
+  // The syllabus page holds the schedule too, so session pages count as part of it.
+  { label: 'Syllabus', href: url('/syllabus/'), section: [url('/syllabus/'), url('/sessions/')] },
+  { label: 'Faculty', href: url('/faculty/'), section: [url('/faculty/')] },
+  { label: 'Past Projects', href: url('/projects/'), section: [url('/projects/')] },
+  { label: 'Apply', href: url('/apply/'), section: [url('/apply/')], class: 'nav__cta' },
+  { label: 'Propose a Project', href: url('/sponsors/'), section: [url('/sponsors/')], class: 'nav__alt' },
 ];
 ---
 <header class="site-header">
@@ -28,7 +28,7 @@ const items = [
       <ul>
         {items.map((item) => (
           <li class={item.class}>
-            <a href={item.href} aria-current={item.section && path.startsWith(item.section) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={item.section?.some((s) => path.startsWith(s)) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
       </ul>

@@ -18,8 +18,8 @@
 - week: 1
   slug: week-1
   date: "2027-01-06"
-  title: "Course introduction, development workflow, and project pitches"
-  summary: "Kick-off for the quarter: how the course runs, the development workflow teams will use, and pitches for this year’s projects."
+  title: "Kickoff, the Biodesign process, and project pitches"
+  summary: "How the quarter runs, how teams move from a clinical need to a solution, and the projects teams can choose from."
   dateStatus: confirmed
   contentStatus: draft
   statusLabel: "Draft agenda"
@@ -28,8 +28,8 @@
 - week: 2
   slug: week-2
   date: "2027-01-13"
-  title: "Mobile application development and AI-assisted prototyping"
-  summary: "Building mobile applications and using AI coding tools to move from an idea to a working prototype."
+  title: "What makes digital health different: health informatics, policy, and finances"
+  summary: "Why building for health differs from other software: how health data is organized and shared, the rules that govern it, and who pays."
   dateStatus: confirmed
   contentStatus: draft
   statusLabel: "Draft agenda"
@@ -38,8 +38,8 @@
 - week: 3
   slug: week-3
   date: "2027-01-20"
-  title: "Prompt engineering, health informatics, and health policy"
-  summary: "Working effectively with AI models through prompt engineering, alongside an introduction to health informatics and health policy."
+  title: "Mobile and web application development, AI-assisted prototyping, and prompt engineering"
+  summary: "Turning an idea into a working prototype on phones and the web, with AI coding tools and well-crafted prompts."
   dateStatus: confirmed
   contentStatus: draft
   statusLabel: "Draft agenda"

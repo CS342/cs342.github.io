@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { offering } from '../lib/content';
-import { url } from '../lib/paths';
+import { url, scheduleHref } from '../lib/paths';
 
 const links = [
   { label: 'Course home', href: url('/') },
   { label: 'Syllabus', href: url('/syllabus/') },
-  { label: 'Sessions', href: url('/sessions/') },
+  { label: 'Schedule', href: scheduleHref },
   { label: 'Faculty & Team', href: url('/faculty/') },
   { label: 'Past Projects', href: url('/projects/') },
   { label: 'Apply as a Student', href: url('/apply/') },
