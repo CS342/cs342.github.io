@@ -17,8 +17,9 @@ and so on) are linked.
 | Page | Route |
 | --- | --- |
 | Home | `/` |
-| Syllabus | `/syllabus/` |
-| Sessions (list and calendar) | `/sessions/`, `/sessions/?view=calendar` |
+| Syllabus: *Course information* tab | `/syllabus/` |
+| Syllabus: *Schedule* tab (list and calendar) | `/syllabus/?tab=schedule`, `/syllabus/?tab=schedule&view=calendar` |
+| Old schedule links (forward to the Schedule tab) | `/sessions/`, `/sessions/?view=calendar` |
 | Session detail | `/sessions/week-1/` … `/sessions/week-10/` |
 | Faculty & Team | `/faculty/` |
 | Past Projects | `/projects/` |

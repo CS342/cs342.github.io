@@ -9,3 +9,6 @@ export function url(path = '/'): string {
 }
 
 export const isExternal = (href: string) => /^[a-z][a-z0-9+.-]*:/i.test(href) && !href.startsWith('mailto:');
+
+/** The Schedule tab of the syllabus page (the class sessions, as a list or calendar). */
+export const scheduleHref = `${url('/syllabus/')}?tab=schedule`;

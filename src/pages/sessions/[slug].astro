@@ -6,7 +6,7 @@ import Tag from '../../components/Tag.astro';
 import { offering, sessions } from '../../lib/content';
 import { nextSessionIndex, sessionState, sessionStateLabel } from '../../lib/state';
 import { formatDate, formatLocalDateTime } from '../../lib/time';
-import { url } from '../../lib/paths';
+import { scheduleHref } from '../../lib/paths';
 
 export function getStaticPaths() {
   return sessions.map((s, index) => ({ params: { slug: s.slug }, props: { index } }));
@@ -27,7 +27,7 @@ const ACCESS: Record<string, string> = { stanford: 'Stanford login required', co
 <Base title={`Week ${s.week}: ${s.title}`} description={`${formatDate(s.date, 'full')}, ${s.timeLabel}. ${s.summary}`}>
   <PageHeader title={s.title} lead={s.summary}>
     <p slot="crumbs" class="label crumbs">
-      <a href={url('/sessions/')}>Sessions</a><span aria-hidden="true">/</span><span>Week {s.week} · {offering.term}</span>
+      <a href={scheduleHref}>Schedule</a><span aria-hidden="true">/</span><span>Week {s.week} · {offering.term}</span>
     </p>
     <dl slot="side" class="sidefacts" data-session={s.slug} data-time-state={state} data-next={String(isNext)}>
       <div>
@@ -148,7 +148,7 @@ const ACCESS: Record<string, string> = { stanford: 'Stanford login required', co
         )}
       </section>
     </div>
-    <p class="backlink"><a class="more" href={url('/sessions/')}><span class="arrow" aria-hidden="true">←</span> Back to the schedule</a></p>
+    <p class="backlink"><a class="more" href={scheduleHref}><span class="arrow" aria-hidden="true">←</span> Back to the schedule</a></p>
   </Band>
 
   <nav class="band" aria-label="Previous and next session">

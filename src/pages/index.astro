@@ -7,7 +7,7 @@ import NextSession from '../components/NextSession.astro';
 import Tag from '../components/Tag.astro';
 import { courseCode, courseCopy, meetingPattern, offering, pages, people } from '../lib/content';
 import { renderRuns, type Run } from '../lib/richtext';
-import { url } from '../lib/paths';
+import { url, scheduleHref } from '../lib/paths';
 
 const { process, projects } = pages.home;
 
@@ -41,7 +41,7 @@ const students = offering.contacts.students;
           </p>
           <p class="hero__links">
             <a class="more" href={url('/syllabus/')}>View syllabus <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="more" href={url('/sessions/')}>Browse sessions <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" href={scheduleHref}>See the schedule <span class="arrow" aria-hidden="true">→</span></a>
           </p>
         </div>
         <img class="hero__astronaut" src={url('/images/astronaut.png')} alt="" width="328" height="600" />
@@ -158,7 +158,7 @@ const students = offering.contacts.students;
         <dt class="label">Course materials</dt>
         <dd>
           {offering.canvasUrl ? <a class="link" href={offering.canvasUrl} rel="noopener">Canvas (course access required)</a> : <Tag kind="pending" label="Canvas link coming soon" />}
-          <span class="note">Session materials are posted on each <a class="link" href={url('/sessions/')}>session page</a>.</span>
+          <span class="note">Session materials are posted on each <a class="link" href={scheduleHref}>session page</a>.</span>
         </dd>
       </div>
       <div>

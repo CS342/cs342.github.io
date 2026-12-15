@@ -5,7 +5,7 @@
 import { sessions, firstSession, offering } from '../lib/content';
 import { nextSessionIndex } from '../lib/state';
 import { formatDate } from '../lib/time';
-import { url } from '../lib/paths';
+import { scheduleHref } from '../lib/paths';
 
 interface Props {
   level?: 'h2' | 'h3';
@@ -33,6 +33,6 @@ const label = next && now >= next.startUtc.getTime() ? 'In session now' : index 
     <p class="label">{offering.term}</p>
     <Heading class="nextcard__title">This offering has concluded</Heading>
     <p>All {sessions.length} sessions are complete. Session pages and their materials remain available.</p>
-    <a class="more" href={url('/sessions/')}>View the schedule <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="more" href={scheduleHref}>View the schedule <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </div>

@@ -1,63 +1,179 @@
 ---
+// Syllabus and schedule on one page, in two tabs: Course information (default) and
+// Schedule (?tab=schedule). The schedule keeps its list / calendar toggle (?view=calendar).
+// Without JavaScript both tabs show, one after the other.
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Blocks from '../components/Blocks.astro';
 import Tag from '../components/Tag.astro';
-import { courseCode, offering, syllabus, tokens } from '../lib/content';
+import NextSession from '../components/NextSession.astro';
+import SessionList from '../components/SessionList.astro';
+import SessionCalendar from '../components/SessionCalendar.astro';
+import { courseCode, meetingPattern, offering, quarter, sessions, syllabus, tokens } from '../lib/content';
 import { fillTokens } from '../lib/richtext';
+import { offeringState } from '../lib/state';
 import { formatDate } from '../lib/time';
 
 const hasUnconfirmed = syllabus.sections.some((s) => s.status && s.status !== 'confirmed');
+const allDatesConfirmed = sessions.every((s) => s.dateStatus === 'confirmed');
+const state = offeringState(Date.now(), quarter.startUtc.getTime(), quarter.endUtc.getTime());
+const stateLabel = state === 'before' ? `Begins ${formatDate(offering.quarter.instructionBegins, 'long')}` : state === 'during' ? 'In progress' : 'Completed';
 ---
-<Base title="Syllabus" description={`Course expectations, requirements, assessment, and policies for ${courseCode}: ${offering.title}, ${offering.term}.`}>
-  <PageHeader eyebrow={`${offering.term} · ${courseCode}`} title="Syllabus" lead="Course expectations, requirements, assessment, and policies.">
-    <p class="actions no-print" style="margin-top: 1.75rem">
-      <button class="btn btn--ghost" type="button" data-print>Print this syllabus</button>
-    </p>
+<Base title="Syllabus" description={`Course information and the schedule of all ${sessions.length} class sessions for ${courseCode}: ${offering.title}, ${offering.term}.`}>
+  <PageHeader eyebrow={`${offering.term} · ${courseCode}`} title="Syllabus" lead={`Course expectations, requirements, assessment, and policies, and the schedule of ${sessions.length} class meetings. ${meetingPattern}.`}>
+    <NextSession slot="side" level="h2" />
   </PageHeader>
 
-  <Band label="Syllabus" sideFirst>
-    {hasUnconfirmed && (
-      <p class="notice notice--pending" style="margin-bottom: clamp(2rem, 4vw, 3rem)">
-        <span class="label">Under review</span>
-        Sections marked “to be confirmed” carry forward language from the {offering.previousYear} syllabus and may change before {offering.term} begins. Sections marked “to be announced” have not been published yet.
-      </p>
-    )}
-    <div class="sections">
-      {syllabus.sections.map((section, i) => (
-        <section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
-          <div class="section__head">
-            <p class="label section__num">{String(i + 1).padStart(2, '0')}</p>
-            <h2 id={`${section.id}-title`}>{section.title}</h2>
-            {section.status && section.statusNote && <div><Tag kind={section.status} label={fillTokens(section.statusNote, tokens)} /></div>}
-          </div>
-          <div class="prose"><Blocks blocks={section.body} /></div>
-        </section>
-      ))}
+  <div class="band tabbar">
+    <div class="frame toolbar">
+      <div class="tabs" role="tablist" aria-label="Syllabus">
+        <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" data-tab="info">Course information</button>
+        <button type="button" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule</button>
+      </div>
+      <button class="btn btn--ghost no-print" type="button" data-print>Print this tab</button>
     </div>
-    <p class="small muted backlink">Last reviewed {formatDate(syllabus.lastReviewed, 'long')}.</p>
+  </div>
 
-    <nav slot="side" aria-label="On this page">
-      <details class="toc" open>
-        <summary>On this page</summary>
-        <ol>
-          {syllabus.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
-        </ol>
-      </details>
-      <script is:inline>
-        // Collapse the contents menu on small screens; it stays open on wide screens and without JavaScript.
-        if (window.matchMedia('(max-width: 59.99rem)').matches) document.querySelector('details.toc').open = false;
-      </script>
-    </nav>
-  </Band>
+  <div id="panel-info" role="tabpanel" aria-labelledby="tab-info" data-tab-panel="info">
+    <Band label="Syllabus" sideFirst>
+      {hasUnconfirmed && (
+        <p class="notice notice--pending" style="margin-bottom: clamp(2rem, 4vw, 3rem)">
+          <span class="label">Under review</span>
+          Sections marked “to be confirmed” carry forward language from the {offering.previousYear} syllabus and may change before {offering.term} begins. Sections marked “to be announced” have not been published yet.
+        </p>
+      )}
+      <div class="sections">
+        {syllabus.sections.map((section, i) => (
+          <section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
+            <div class="section__head">
+              <p class="label section__num">{String(i + 1).padStart(2, '0')}</p>
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.status && section.statusNote && <div><Tag kind={section.status} label={fillTokens(section.statusNote, tokens)} /></div>}
+            </div>
+            <div class="prose"><Blocks blocks={section.body} /></div>
+          </section>
+        ))}
+      </div>
+      <p class="small muted backlink">Last reviewed {formatDate(syllabus.lastReviewed, 'long')}.</p>
+
+      <nav slot="side" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <ol>
+            {syllabus.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+          </ol>
+        </details>
+        <script is:inline>
+          // Collapse the contents menu on small screens; it stays open on wide screens and without JavaScript.
+          if (window.matchMedia('(max-width: 59.99rem)').matches) document.querySelector('details.toc').open = false;
+        </script>
+      </nav>
+    </Band>
+  </div>
+
+  <div id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" data-tab-panel="schedule">
+    <div class="band">
+      <div class="frame toolbar">
+        <p class="small">
+          <strong>{offering.term}:</strong> <span data-offering-state={state}>{stateLabel}</span>.
+          {allDatesConfirmed ? `All ${sessions.length} session dates are confirmed.` : 'Unconfirmed dates are marked.'}
+          Topics, agendas, and guests are marked until they are confirmed.
+        </p>
+        <div class="segmented" role="group" aria-label="Schedule view">
+          <button type="button" data-view="list" aria-pressed="true">List</button>
+          <button type="button" data-view="calendar" aria-pressed="false">Calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div data-view-panel="list" data-active="true">
+      <Band label="Schedule" flush>
+        <h2 class="visually-hidden">Session list</h2>
+        <SessionList />
+      </Band>
+    </div>
+
+    <div data-view-panel="calendar" data-active="false">
+      <Band label="Calendar">
+        <h2 class="visually-hidden">Session calendar</h2>
+        <SessionCalendar />
+      </Band>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Tabs. Runs inline, right after the panels, so the page never shows both tabs at once.
+    // The tab is kept in the URL (?tab=schedule); a link to a section (#attendance) opens
+    // the tab that holds it.
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-tab-panel]'));
+      function show(name, updateUrl) {
+        tabs.forEach(function (t) {
+          var on = t.dataset.tab === name;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== name; });
+        if (!updateUrl) return;
+        var here = new URL(location.href);
+        if (name === 'schedule') here.searchParams.set('tab', 'schedule');
+        else { here.searchParams.delete('tab'); here.searchParams.delete('view'); }
+        here.hash = '';
+        history.replaceState(null, '', here);
+      }
+      function tabForHash() {
+        var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        var panel = target && target.closest('[data-tab-panel]');
+        return panel ? panel.dataset.tabPanel : null;
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.dataset.tab, true); });
+        t.addEventListener('keydown', function (e) {
+          var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+          if (j === null) return;
+          e.preventDefault();
+          var next = tabs[(j + tabs.length) % tabs.length];
+          show(next.dataset.tab, true);
+          next.focus();
+        });
+      });
+      window.addEventListener('hashchange', function () {
+        var name = tabForHash();
+        if (!name) return;
+        show(name, false);
+        document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+      });
+      var params = new URLSearchParams(location.search);
+      var fromUrl = params.get('tab') === 'schedule' || params.get('view') === 'calendar' ? 'schedule' : 'info';
+      show(tabForHash() || fromUrl, false);
+    })();
+  </script>
 </Base>
 
 <script>
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
   // Following a contents link on a small screen closes the menu again.
   const toc = document.querySelector<HTMLDetailsElement>('details.toc');
   toc?.addEventListener('click', (event) => {
     if ((event.target as HTMLElement).closest('a') && window.matchMedia('(max-width: 59.99rem)').matches) toc.open = false;
   });
+
+  // List / calendar toggle on the Schedule tab. Both views are built from the same session
+  // records and link to the same session pages; the choice is kept in the URL (?view=calendar).
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-view-panel]');
+  const show = (view: string, updateUrl: boolean) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    panels.forEach((p) => (p.dataset.active = String(p.dataset.viewPanel === view)));
+    if (!updateUrl) return;
+    const here = new URL(location.href);
+    if (view === 'list') here.searchParams.delete('view');
+    else here.searchParams.set('view', view);
+    history.replaceState(null, '', here);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view!, true)));
+  show(new URLSearchParams(location.search).get('view') === 'calendar' ? 'calendar' : 'list', false);
 </script>

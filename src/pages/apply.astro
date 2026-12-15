@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.astro';
 import AppPanel from '../components/AppPanel.astro';
 import InfoSections from '../components/InfoSections.astro';
 import { applications, courseCode, offering, pages } from '../lib/content';
-import { url } from '../lib/paths';
+import { url, scheduleHref } from '../lib/paths';
 
 const app = applications.student;
 const enrollment = offering.contacts.students;
@@ -30,7 +30,7 @@ const course = offering.contacts.course;
       </p>
       <p class="actions">
         <a class="more" href={url('/syllabus/')}>Read the syllabus <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="more" href={url('/sessions/')}>See the schedule <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="more" href={scheduleHref}>See the schedule <span class="arrow" aria-hidden="true">→</span></a>
       </p>
     </div>
   </Band>

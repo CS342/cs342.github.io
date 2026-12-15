@@ -1,13 +1,13 @@
 ---
 import { site, offering, courseCode } from '../lib/content';
-import { url, isExternal } from '../lib/paths';
+import { url, isExternal, scheduleHref } from '../lib/paths';
 
 const students = offering.contacts.students;
 const sponsors = offering.contacts.sponsors;
 const pages = [
   { label: 'About the course', href: `${url('/')}#about` },
   { label: 'Syllabus', href: url('/syllabus/') },
-  { label: 'Sessions', href: url('/sessions/') },
+  { label: 'Schedule', href: scheduleHref },
   { label: 'Faculty & Team', href: url('/faculty/') },
   { label: 'Past Projects', href: url('/projects/') },
   { label: 'Apply as a Student', href: url('/apply/') },
