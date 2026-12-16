@@ -2,8 +2,9 @@
 #
 # group     instructors | operations | coaches
 # role      the person's role in this course (e.g. "Instructor")
-# title     the person's own title, as published by their program (optional)
-# academicTitles  list of Stanford academic appointments, one per line (optional)
+# title     the person's own title, as published by their program (optional); shown in bold
+# academicTitles  list of academic appointments and other titles, one per line (optional);
+#           shown in regular weight
 # status    confirmed | draft   (draft = not yet confirmed for 2027; while anyone is draft, the
 #           Faculty & Team page shows an "Under review" notice)
 # bio       short biography (optional)
@@ -84,7 +85,8 @@
 - name: "Katie Link"
   group: instructors
   role: "Instructor"
-  title: "Visiting Health AI Researcher at Biodesign Digital Health and ARISE Network"
+  academicTitles:
+    - "Visiting Health AI Researcher at Biodesign Digital Health and ARISE Network"
   headshot: "katie-link.jpg"
   headshotAlt: "Portrait of Katie Link"
   status: confirmed
