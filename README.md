@@ -192,7 +192,7 @@ until it is settled.
 | Units, grading options, workload | `offering.yaml` → `units`; `syllabus.yaml` |
 | **Grading model.** The Notion syllabus (10/10/30/20/30: attendance, participation, assignments, midterm, final) and the introductory lecture (10/15/30/45: attendance, participation, midterm, final) disagree. Neither is published; the syllabus says "to be announced". Approve one and add it. | `syllabus.yaml` → `assessment` |
 | Project, team, assignment and handoff details | `syllabus.yaml` |
-| 2027 roster, titles, biographies, approved photos | `people.yaml`, `public/images/people/` |
+| Project coaches and teaching assistants; biographies, if wanted | `people.yaml`, `public/images/people/` |
 | Session topics, guests, preparation, materials, deadlines | `sessions.yaml` |
 | Academic proposals (open, by email, due December 16, 2026): eligible institutions | `applications.yaml` → `academic`; `pages.yaml` → `academic` |
 | Industry proposals (open, by email, due December 16, 2026): agreement process | `applications.yaml` → `industry`; `pages.yaml` → `industry` |
