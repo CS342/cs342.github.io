@@ -4,7 +4,8 @@
 # role      the person's role in this course (e.g. "Instructor")
 # title     the person's own title, as published by their program (optional)
 # academicTitles  list of Stanford academic appointments, one per line (optional)
-# status    confirmed | draft   (draft = not yet confirmed for 2027)
+# status    confirmed | draft   (draft = not yet confirmed for 2027; while anyone is draft, the
+#           Faculty & Team page shows an "Under review" notice)
 # bio       short biography (optional)
 # headshot  file name in public/images/people/ (optional); headshotAlt is required when set
 #
@@ -12,7 +13,8 @@
 # https://med.stanford.edu/biodesign/programs/digital-health-and-ai.html
 # People who are not on that listing keep their course role only.
 # Headshots come from each person's Stanford Profiles page (Carlos Guestrin: his faculty website).
-# Confirm the 2027 roster, biographies and photos before launch.
+# Katie Link's title and photo were supplied by the course team on 2026-12-15, when the team also
+# asked for the "Under review" notice to come off, so everyone below is marked confirmed.
 
 - name: "Oliver Aalami"
   credentials: "MD"
@@ -25,7 +27,7 @@
   profileLabel: "Stanford profile"
   headshot: "oliver-aalami.jpg"
   headshotAlt: "Portrait of Oliver Aalami"
-  status: draft
+  status: confirmed
 
 - name: "Carlos Guestrin"
   credentials: "PhD"
@@ -38,7 +40,7 @@
   profileLabel: "Faculty website"
   headshot: "carlos-guestrin.jpg"
   headshotAlt: "Portrait of Carlos Guestrin"
-  status: draft
+  status: confirmed
 
 - name: "Vishnu Ravi"
   credentials: "MD"
@@ -51,7 +53,7 @@
   profileLabel: "Stanford profile"
   headshot: "vishnu-ravi.jpg"
   headshotAlt: "Portrait of Vishnu Ravi"
-  status: draft
+  status: confirmed
 
 - name: "Aydin Zahedivash"
   credentials: "MD, MBA"
@@ -64,7 +66,7 @@
   profileLabel: "Stanford profile"
   headshot: "aydin-zahedivash.jpg"
   headshotAlt: "Portrait of Aydin Zahedivash"
-  status: draft
+  status: confirmed
 
 - name: "Sherman Leung"
   credentials: "MD"
@@ -77,7 +79,15 @@
   profileLabel: "Stanford profile"
   headshot: "sherman-leung.jpg"
   headshotAlt: "Portrait of Sherman Leung"
-  status: draft
+  status: confirmed
+
+- name: "Katie Link"
+  group: instructors
+  role: "Instructor"
+  title: "Visiting Health AI Researcher at Biodesign Digital Health and ARISE Network"
+  headshot: "katie-link.jpg"
+  headshotAlt: "Portrait of Katie Link"
+  status: confirmed
 
 - name: "Meghana Nerurkar"
   group: operations
@@ -86,4 +96,4 @@
   profileLabel: "Stanford profile"
   headshot: "meghana-nerurkar.jpg"
   headshotAlt: "Portrait of Meghana Nerurkar"
-  status: draft
+  status: confirmed
