@@ -55,8 +55,6 @@ sections:
 
   - id: format
     title: "Weekly format and work outside class"
-    status: draft
-    statusNote: "Schedule confirmed · workload to be confirmed"
     body:
       - p: "The class meets {meetingPattern}, for {meetingCount} sessions from {firstClass} to {lastClass}. Each session and its materials are listed on the [Sessions](/sessions/) page."
       - sub: "Amount of work expected"
@@ -64,32 +62,24 @@ sections:
 
   - id: projects
     title: "Projects, teams, mentors, and participation"
-    status: draft
-    statusNote: "Carried forward from {previousYear} · to be confirmed"
     body:
       - p: "In addition to attending classes, completing readings, and participating actively in the classroom environment, students are required to complete a class project exploring a need in digital mobile health."
       - p: "Projects are chosen in advance from a list of need areas, sourced by faculty & industry partners. Projects are pitched in the first session, and students work on them in teams for the rest of the quarter."
       - p: "Each team works with a project mentor and the teaching team throughout the quarter. Project teams must share presentation responsibilities."
-      - pending: "Team-formation steps and the mentor-meeting schedule for {term} will be posted here."
 
   - id: deliverables
     title: "Assignments, midterm, final presentation, and handoff"
-    status: draft
-    statusNote: "Carried forward from {previousYear} · to be confirmed"
     body:
-      - p: "Teams will complete a midterm and final presentation, discussing progress and functionality. The final deliverable will be a research-ready mobile application."
+      - p: "Teams will complete a midterm and final presentation, discussing progress and functionality. The final deliverable will be a research-ready digital application."
       - list:
           - "**Midterm presentations** — [Week 5](/sessions/week-5/), {sessionDate:week-5}. All team members must be present."
           - "**Final presentations** — [Week 10](/sessions/week-10/), {sessionDate:week-10}. All team members must be present."
-      - p: "Assignment deadlines are posted with each session once they are confirmed. A deadline that is not listed has not been set."
-      - pending: "Assignment details and project handoff requirements for {term} will be posted here."
 
   - id: assessment
     title: "Assessment weights and rubrics"
     status: pending
     statusNote: "To be announced"
-    body:
-      - pending: "Assessment weights and rubrics for {term} are being finalized. One approved grading model will be published here and used consistently in Canvas and course materials."
+    body: []   # nothing to publish until one grading model is approved; the tag says so
 
   - id: attendance
     title: "Attendance, excused absences, and make-up work"
