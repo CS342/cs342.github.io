@@ -77,7 +77,7 @@ proposal:
   submitNote: "Proposals should be approximately 1–2 pages long and cover the points under [What to include in your proposal](#proposal). Submitting a proposal does not involve a payment or an agreement."
 
 sponsors:
-  lead: "We invite academic researchers, clinicians, and industry mentors to propose projects for {course}, {term}. Student teams will work with project mentors to develop a focused digital health prototype during the ten-week course, {courseRange}."
+  lead: "We invite academic researchers, clinicians, and industry mentors to propose projects for {course}, {term}. Student teams will work with project mentors to develop a focused digital health prototype during the ten-week course."
   sections:
     - id: scope
       label: "Scope"

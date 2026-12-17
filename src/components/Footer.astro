@@ -42,7 +42,6 @@ const pages = [
         <ul>
           {site.archive.map((item) => <li><a href={isExternal(item.url) ? item.url : url(item.url)} rel="noopener">{item.label} <span class="visually-hidden">course site (archive)</span></a></li>)}
         </ul>
-        <p class="small muted">Archived sites describe past years and do not apply to {offering.term}.</p>
       </div>
     </div>
     <div class="footer__base">
