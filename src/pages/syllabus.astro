@@ -15,7 +15,6 @@ import { fillTokens } from '../lib/richtext';
 import { offeringState } from '../lib/state';
 import { formatDate } from '../lib/time';
 
-const hasUnconfirmed = syllabus.sections.some((s) => s.status && s.status !== 'confirmed');
 const allDatesConfirmed = sessions.every((s) => s.dateStatus === 'confirmed');
 const state = offeringState(Date.now(), quarter.startUtc.getTime(), quarter.endUtc.getTime());
 const stateLabel = state === 'before' ? `Begins ${formatDate(offering.quarter.instructionBegins, 'long')}` : state === 'during' ? 'In progress' : 'Completed';
@@ -37,12 +36,6 @@ const stateLabel = state === 'before' ? `Begins ${formatDate(offering.quarter.in
 
   <div id="panel-info" role="tabpanel" aria-labelledby="tab-info" data-tab-panel="info">
     <Band label="Syllabus" sideFirst>
-      {hasUnconfirmed && (
-        <p class="notice notice--pending" style="margin-bottom: clamp(2rem, 4vw, 3rem)">
-          <span class="label">Under review</span>
-          Sections marked “to be confirmed” carry forward language from the {offering.previousYear} syllabus and may change before {offering.term} begins. Sections marked “to be announced” have not been published yet.
-        </p>
-      )}
       <div class="sections">
         {syllabus.sections.map((section, i) => (
           <section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
