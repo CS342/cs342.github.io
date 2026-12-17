@@ -157,7 +157,7 @@ const students = offering.contacts.students;
       <div>
         <dt class="label">Course materials</dt>
         <dd>
-          {offering.canvasUrl ? <a class="link" href={offering.canvasUrl} rel="noopener">Canvas (course access required)</a> : <Tag kind="pending" label="Canvas link coming soon" />}
+          {offering.canvasUrl && <a class="link" href={offering.canvasUrl} rel="noopener">Canvas (course access required)</a>}
           <span class="note">Session materials are posted on each <a class="link" href={scheduleHref}>session page</a>.</span>
         </dd>
       </div>

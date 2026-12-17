@@ -41,7 +41,7 @@ units:
   status: draft
   note:            # optional line shown under the units on Home
 
-# Course-system links. Leave empty until the 2027 link exists.
+# Course-system links. Leave empty until the 2027 link exists; Home shows no Canvas link while it is empty.
 canvasUrl:
 
 # Contacts, each maintained separately:
