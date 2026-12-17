@@ -30,7 +30,6 @@ const stateLabel = state === 'before' ? `Begins ${formatDate(offering.quarter.in
         <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" data-tab="info">Course information</button>
         <button type="button" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule</button>
       </div>
-      <button class="btn btn--ghost no-print" type="button" data-print>Print this tab</button>
     </div>
   </div>
 
@@ -146,8 +145,6 @@ const stateLabel = state === 'before' ? `Begins ${formatDate(offering.quarter.in
 </Base>
 
 <script>
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-
   // Following a contents link on a small screen closes the menu again.
   const toc = document.querySelector<HTMLDetailsElement>('details.toc');
   toc?.addEventListener('click', (event) => {
