@@ -22,9 +22,6 @@
 #   {meetingCount} {quarterStart} {quarterEnd} {sessionDate:week-5}
 #   {contactName:students} {contactRole:students} {contactEmail:students}
 #   (likewise course and sponsors)
-#
-# Sections that still carry a "carried forward" tag hold 2025–26 text that the
-# course team has not yet approved for Winter 2027.
 
 lastReviewed: "2026-11-17"
 
@@ -41,8 +38,6 @@ sections:
 
   - id: eligibility
     title: "Eligibility, prerequisites, units, and grading options"
-    status: draft
-    statusNote: "Carried forward from {previousYear} · to be confirmed"
     body:
       - p: "To join the course, apply through the [student application](/apply/). Admission codes are offered on a rolling basis."
       # The same wording appears under Prerequisites on the Apply page (pages.yaml); change both together.

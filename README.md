@@ -214,8 +214,8 @@ On 2026-12-14 the course team moved the classroom to STLC 115. The room name now
 Stanford 25Live details page.
 
 On 2026-12-17 the course team removed the status markers and "not yet published" notices from the
-weekly format, projects and deliverables sections of the syllabus, and the notice under Assessment.
-Eligibility still says "to be confirmed" and Assessment still says "to be announced".
+eligibility, weekly format, projects and deliverables sections of the syllabus, and the notice under
+Assessment. Assessment still says "to be announced".
 
 Before opening any application: publish the form, test a submission and its confirmation message with
 test data, confirm who owns the responses, then set the route to `open`.
